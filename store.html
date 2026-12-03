@@ -22,14 +22,29 @@ nav{display:flex;gap:32px}
 nav a{color:var(--muted);text-decoration:none;font-size:14px;transition:.2s}
 nav a:hover,nav a.active{color:white}
 nav a.active:after{content:"";display:block;height:2px;background:var(--accent);margin-top:7px;border-radius:5px}
-.store{max-width:1150px;margin:auto;padding:85px 25px 110px}
-.heading{text-align:center;margin-bottom:55px;animation:appear .8s ease both}
+.store{max-width:1150px;margin:auto;padding:75px 25px 110px}
+.heading{text-align:center;margin-bottom:45px;animation:appear .8s ease both}
 @keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
 .tag{display:inline-block;padding:9px 15px;border:1px solid #7185ff55;border-radius:30px;color:#aebaff;background:#7185ff12;font-size:12px;margin-bottom:22px}
 h1{font-size:clamp(42px,6vw,64px);letter-spacing:-2px;margin-bottom:18px}
 h1 span{background:linear-gradient(90deg,#8294ff,#c18aff);background-clip:text;color:transparent}
 .heading p{color:var(--muted);line-height:1.7;font-size:15px}
-.empty{max-width:750px;margin:0 auto;padding:75px 25px;text-align:center;background:#111a30a8;border:1px solid #ffffff14;border-radius:26px;backdrop-filter:blur(15px);animation:appear 1s ease both;transition:.3s}
+
+/* CATALOG CONTROLS */
+
+.catalog-controls{display:grid;grid-template-columns:1fr 230px 190px;gap:14px;margin-bottom:35px}
+.search-box,.sort-select,.category-select{height:54px;border:1px solid #ffffff18;border-radius:13px;background:#111a30d9;color:var(--text);outline:none;transition:.2s}
+.search-box{display:flex;align-items:center;padding:0 18px;gap:12px}
+.search-box:focus-within,.sort-select:focus,.category-select:focus{border-color:#7185ff}
+.search-box span{font-size:19px}
+.search-box input{width:100%;background:transparent;border:0;outline:none;color:white;font-size:14px}
+.search-box input::placeholder{color:#8998b8}
+.sort-select,.category-select{padding:0 15px;font-size:14px;cursor:pointer}
+select option{background:#111a30;color:white}
+
+/* EMPTY STATE */
+
+.empty{max-width:750px;margin:0 auto;padding:65px 25px;text-align:center;background:#111a30a8;border:1px solid #ffffff14;border-radius:26px;backdrop-filter:blur(15px);animation:appear 1s ease both;transition:.3s}
 .empty:hover{border-color:#7185ff55;transform:translateY(-4px)}
 .empty-icon{width:100px;height:100px;margin:0 auto 28px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(145deg,#283b75,#181d3b);border:1px solid #ffffff20;font-size:45px;box-shadow:0 15px 50px #536dff25;animation:bob 4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
@@ -38,16 +53,45 @@ h1 span{background:linear-gradient(90deg,#8294ff,#c18aff);background-clip:text;c
 .status{display:inline-flex;align-items:center;gap:9px;margin-top:30px;padding:10px 16px;background:#7185ff12;border:1px solid #7185ff35;border-radius:30px;color:#b9c4ff;font-size:12px}
 .dot{width:7px;height:7px;background:#8294ff;border-radius:50%;box-shadow:0 0 12px #8294ff;animation:pulse 1.5s infinite}
 @keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #8294ff}}
+.empty[hidden]{display:none}
+.no-results{display:none;text-align:center;padding:45px 20px;color:var(--muted)}
+.no-results.show{display:block}
+
+/* FOOTER */
+
 footer{padding:30px 8%;border-top:1px solid #ffffff12;color:var(--muted);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
-@media(max-width:750px){header{padding:0 5%;height:70px}.logo{font-size:18px}nav{gap:15px}nav a{font-size:12px}.store{padding-top:65px}.empty{padding:55px 20px}.empty h2{font-size:23px}}
-@media(max-width:420px){nav{gap:10px}nav a{font-size:11px}.logo img{width:32px;height:32px}}
+
+@media(max-width:750px){
+header{padding:0 5%;height:70px}
+.logo{font-size:18px}
+nav{gap:15px}
+nav a{font-size:12px}
+.store{padding-top:60px}
+.catalog-controls{grid-template-columns:1fr 1fr}
+.search-box{grid-column:1/-1}
+.empty{padding:55px 20px}
+.empty h2{font-size:23px}
+}
+@media(max-width:420px){
+nav{gap:10px}
+nav a{font-size:11px}
+.logo img{width:32px;height:32px}
+.catalog-controls{grid-template-columns:1fr}
+.search-box{grid-column:auto}
+}
 </style>
 </head>
+
 <body>
-<div class="glow g1"></div><div class="glow g2"></div>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
 
 <header>
-<div class="logo"><img src="assets/logo.png" alt="J-Corp"><span>J-Corp Store</span></div>
+<div class="logo">
+<img src="assets/logo.png" alt="J-Corp">
+<span>J-Corp Store</span>
+</div>
+
 <nav>
 <a href="./home.html">Home</a>
 <a class="active" href="./store.html">Store</a>
@@ -56,18 +100,49 @@ footer{padding:30px 8%;border-top:1px solid #ffffff12;color:var(--muted);display
 </header>
 
 <main class="store">
+
 <div class="heading">
 <div class="tag">✦ J-CORP GAME CATALOG</div>
 <h1>Наш <span>магазин.</span></h1>
-<p>Відкривай нові ігрові світи та знайомся з проєктами J-Corp.</p>
+<p>Знаходь ігри, досліджуй нові світи та відкривай проєкти J-Corp.</p>
 </div>
 
-<div class="empty">
+<div class="catalog-controls">
+
+<label class="search-box">
+<span>⌕</span>
+<input id="search" type="search" placeholder="Шукати ігри..." autocomplete="off">
+</label>
+
+<select class="sort-select" id="sort" aria-label="Сортування">
+<option value="newest">Спочатку нові</option>
+<option value="oldest">Спочатку старі</option>
+<option value="az">Назва: А — Я</option>
+<option value="za">Назва: Я — А</option>
+</select>
+
+<select class="category-select" id="category" aria-label="Категорія">
+<option value="all">Усі категорії</option>
+<option value="action">Екшн</option>
+<option value="adventure">Пригоди</option>
+<option value="sandbox">Пісочниця</option>
+<option value="other">Інше</option>
+</select>
+
+</div>
+
+<div class="empty" id="empty">
 <div class="empty-icon">🎮</div>
 <h2>Каталог поки порожній</h2>
 <p>Перші ігри вже попереду! Ми готуємо нові проєкти, які незабаром з'являться в J-Corp Store.</p>
 <div class="status"><span class="dot"></span>Очікуємо на перші ігри</div>
 </div>
+
+<div class="no-results" id="noResults">
+<h2>Нічого не знайдено</h2>
+<p>Спробуй змінити пошуковий запит або категорію.</p>
+</div>
+
 </main>
 
 <footer>
@@ -76,7 +151,63 @@ footer{padding:30px 8%;border-top:1px solid #ffffff12;color:var(--muted);display
 </footer>
 
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/*
+  Поки що каталог порожній.
+  Пізніше тут буде список ігор із папки games/.
+*/
+
+const games = [];
+
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const category = document.getElementById("category");
+const empty = document.getElementById("empty");
+const noResults = document.getElementById("noResults");
+
+function updateCatalog() {
+    const query = search.value.trim().toLowerCase();
+    const selectedCategory = category.value;
+
+    let filtered = games.filter(game => {
+        const matchesName = game.name.toLowerCase().includes(query);
+        const matchesCategory =
+            selectedCategory === "all" ||
+            game.category === selectedCategory;
+
+        return matchesName && matchesCategory;
+    });
+
+    if (sort.value === "az") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name, "uk"));
+    }
+
+    if (sort.value === "za") {
+        filtered.sort((a, b) => b.name.localeCompare(a.name, "uk"));
+    }
+
+    if (sort.value === "oldest") {
+        filtered.sort((a, b) => a.date - b.date);
+    }
+
+    if (sort.value === "newest") {
+        filtered.sort((a, b) => b.date - a.date);
+    }
+
+    empty.hidden = games.length !== 0;
+    noResults.classList.toggle(
+        "show",
+        games.length > 0 && filtered.length === 0
+    );
+}
+
+search.addEventListener("input", updateCatalog);
+sort.addEventListener("change", updateCatalog);
+category.addEventListener("change", updateCatalog);
+
+updateCatalog();
 </script>
+
 </body>
 </html>
