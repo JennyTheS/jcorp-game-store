@@ -1,474 +1,59 @@
 
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>J-Corp Store</title>
-  <link rel="icon" href="./assets/icon.png">
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      padding: 35px 6%;
-      font-family: Arial, sans-serif;
-      color: #f2f5fa;
-      background:
-        linear-gradient(rgba(5, 9, 16, 0.86), rgba(5, 9, 16, 0.94)),
-        url("./assets/fon.png") center / cover fixed,
-        #0b1019;
-    }
-
-    .container {
-      max-width: 1250px;
-      margin: auto;
-    }
-
-    .heading {
-      margin-bottom: 32px;
-    }
-
-    .heading small {
-      display: block;
-      color: #69a9ff;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      margin-bottom: 13px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(34px, 5vw, 48px);
-      margin-bottom: 12px;
-    }
-
-    .subtitle {
-      color: #aab6c8;
-      line-height: 1.7;
-      font-size: 16px;
-    }
-
-    .controls {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    input, select {
-      min-height: 49px;
-      padding: 0 16px;
-      border-radius: 11px;
-      border: 1px solid rgba(255,255,255,0.1);
-      outline: none;
-      background: rgba(20, 30, 45, 0.95);
-      color: white;
-      font-size: 15px;
-    }
-
-    input {
-      flex: 1;
-      min-width: 0;
-    }
-
-    input:focus, select:focus {
-      border-color: #69a9ff;
-    }
-
-    select {
-      cursor: pointer;
-    }
-
-    .status {
-      color: #aab6c8;
-      margin-bottom: 20px;
-      font-size: 14px;
-    }
-
-    .games {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .game {
-      overflow: hidden;
-      border-radius: 17px;
-      background: rgba(19, 28, 42, 0.95);
-      border: 1px solid rgba(255,255,255,0.09);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .game:hover {
-      transform: translateY(-4px);
-      border-color: rgba(105,169,255,0.45);
-    }
-
-    .cover {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      display: block;
-      background: #202b3b;
-    }
-
-    .game-content {
-      padding: 19px;
-    }
-
-    .game h2 {
-      font-size: 20px;
-      margin-bottom: 11px;
-      overflow-wrap: anywhere;
-    }
-
-    .description {
-      color: #aab6c8;
-      font-size: 14px;
-      line-height: 1.65;
-      min-height: 68px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      margin-bottom: 17px;
-    }
-
-    .download {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      padding: 13px;
-      border-radius: 10px;
-      color: white;
-      background: #2877d4;
-      font-weight: bold;
-      transition: 0.2s;
-    }
-
-    .download:hover {
-      background: #398be9;
-    }
-
-    .message {
-      padding: 55px 20px;
-      text-align: center;
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 17px;
-      background: rgba(19, 28, 42, 0.92);
-      color: #aab6c8;
-      line-height: 1.8;
-      grid-column: 1 / -1;
-    }
-
-    .message h2 {
-      color: white;
-      margin-bottom: 12px;
-      font-size: 24px;
-    }
-
-    footer {
-      margin-top: 55px;
-      padding: 23px 0;
-      text-align: center;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      color: #78869a;
-      font-size: 13px;
-    }
-
-    @media (max-width: 650px) {
-      body {
-        padding: 25px 16px;
-      }
-
-      .controls {
-        flex-direction: column;
-      }
-
-      .games {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <main class="container">
-
-    <section class="heading">
-      <small>J-Corp Official</small>
-      <h1>Магазин ігор</h1>
-      <p class="subtitle">
-        Знаходь цікаві ігри, переглядай описи та завантажуй їх.
-      </p>
-    </section>
-
-    <section class="controls">
-      <input
-        type="search"
-        id="search"
-        placeholder="Шукати ігри..."
-        autocomplete="off"
-      >
-
-      <select id="sort">
-        <option value="az">Назва: A–Z</option>
-        <option value="za">Назва: Z–A</option>
-      </select>
-    </section>
-
-    <div class="status" id="status">
-      Завантаження каталогу...
-    </div>
-
-    <section class="games" id="games">
-      <div class="message">
-        <h2>Завантаження</h2>
-        Зачекай, поки магазин отримає список ігор.
-      </div>
-    </section>
-
-    <footer>
-      © 2026 J-Corp. Усі права захищені.
-    </footer>
-
-  </main>
-
-  <script>
-    const OWNER = "JennyTheS";
-    const REPO = "jcorp-game-store";
-    const BRANCH = "main";
-
-    const API =
-      `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
-
-    const RAW =
-      `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
-
-    const gamesContainer = document.getElementById("games");
-    const searchInput = document.getElementById("search");
-    const sortSelect = document.getElementById("sort");
-    const statusElement = document.getElementById("status");
-
-    let games = [];
-
-    async function getJSON(url) {
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error(`GitHub API: ${response.status}`);
-      }
-
-      return response.json();
-    }
-
-    async function readText(url) {
-      try {
-        const response = await fetch(url);
-
-        if (!response.ok) {
-          return "";
-        }
-
-        return await response.text();
-      } catch {
-        return "";
-      }
-    }
-
-    function findFile(files, name) {
-      return files.find(file =>
-        file.name.toLowerCase() === name.toLowerCase()
-      );
-    }
-
-    async function loadGame(folder) {
-      try {
-        const files = await getJSON(
-          `${API}/games/${encodeURIComponent(folder.name)}`
-        );
-
-        if (!Array.isArray(files)) {
-          return null;
-        }
-
-        const nameFile = findFile(files, "name.txt");
-        const descriptionFile = findFile(files, "description.txt");
-        const iconFile = findFile(files, "icon.png");
-        const zipFile = findFile(files, "game.zip");
-
-        if (!nameFile || !zipFile || !zipFile.download_url) {
-          return null;
-        }
-
-        const name = (
-          await readText(nameFile.download_url)
-        ).trim();
-
-        const description = descriptionFile
-          ? await readText(descriptionFile.download_url)
-          : "Опис гри поки що відсутній.";
-
-        if (!name) {
-          return null;
-        }
-
-        return {
-          name,
-          description: description.trim() ||
-            "Опис гри поки що відсутній.",
-          icon: iconFile?.download_url || "",
-          download: zipFile.download_url
-        };
-
-      } catch (error) {
-        console.warn("Не вдалося завантажити гру:", folder.name, error);
-        return null;
-      }
-    }
-
-    async function loadGames() {
-      try {
-        statusElement.textContent = "Завантаження каталогу...";
-
-        const folders = await getJSON(`${API}/games`);
-
-        if (!Array.isArray(folders)) {
-          throw new Error("Неправильний формат каталогу games.");
-        }
-
-        const gameFolders = folders.filter(item =>
-          item.type === "dir"
-        );
-
-        const loadedGames = await Promise.all(
-          gameFolders.map(loadGame)
-        );
-
-        games = loadedGames.filter(Boolean);
-
+async function loadGames() {
+  try {
+    statusElement.textContent = "Завантаження каталогу...";
+
+    let folders;
+
+    try {
+      folders = await getJSON(`${API}/games`);
+    } catch (error) {
+      if (String(error.message).includes("404")) {
+        games = [];
         renderGames();
-
-        if (games.length === 0) {
-          statusElement.textContent = "У каталозі поки немає ігор.";
-        } else {
-          statusElement.textContent =
-            `Знайдено ігор: ${games.length}`;
-        }
-
-      } catch (error) {
-        console.error(error);
-
-        statusElement.textContent = "Не вдалося завантажити каталог.";
-
-        gamesContainer.innerHTML = `
-          <div class="message">
-            <h2>Помилка завантаження</h2>
-            Не вдалося отримати список ігор із GitHub.
-            <br>
-            Перевір підключення до інтернету та доступність репозиторію.
-            <br><br>
-            <button onclick="loadGames()" class="download">
-              Спробувати ще раз
-            </button>
-          </div>
-        `;
-      }
-    }
-
-    function renderGames() {
-      const query = searchInput.value
-        .trim()
-        .toLowerCase();
-
-      const sort = sortSelect.value;
-
-      let filtered = games.filter(game =>
-        game.name.toLowerCase().includes(query) ||
-        game.description.toLowerCase().includes(query)
-      );
-
-      filtered.sort((a, b) => {
-        const result = a.name.localeCompare(
-          b.name,
-          "uk",
-          { sensitivity: "base" }
-        );
-
-        return sort === "za" ? -result : result;
-      });
-
-      gamesContainer.innerHTML = "";
-
-      if (filtered.length === 0) {
-        const message = document.createElement("div");
-        message.className = "message";
-
-        const title = document.createElement("h2");
-        title.textContent = games.length
-          ? "Нічого не знайдено"
-          : "Каталог поки порожній";
-
-        const text = document.createElement("p");
-        text.textContent = games.length
-          ? "Спробуй змінити пошуковий запит."
-          : "Очікуємо на перші ігри від J-Corp.";
-
-        message.append(title, text);
-        gamesContainer.appendChild(message);
+        statusElement.textContent = "";
         return;
       }
 
-      for (const game of filtered) {
-        const card = document.createElement("article");
-        card.className = "game";
-
-        const cover = document.createElement("img");
-        cover.className = "cover";
-        cover.alt = `Обкладинка ${game.name}`;
-
-        if (game.icon) {
-          cover.src = game.icon;
-          cover.onerror = () => {
-            cover.style.display = "none";
-          };
-        } else {
-          cover.style.display = "none";
-        }
-
-        const content = document.createElement("div");
-        content.className = "game-content";
-
-        const title = document.createElement("h2");
-        title.textContent = game.name;
-
-        const description = document.createElement("p");
-        description.className = "description";
-        description.textContent = game.description;
-
-        const download = document.createElement("a");
-        download.className = "download";
-        download.href = game.download;
-        download.textContent = "Завантажити";
-        download.download = "";
-
-        content.append(title, description, download);
-        card.append(cover, content);
-        gamesContainer.appendChild(card);
-      }
+      throw error;
     }
 
-    searchInput.addEventListener("input", renderGames);
-    sortSelect.addEventListener("change", renderGames);
+    if (!Array.isArray(folders)) {
+      throw new Error("Неправильний формат каталогу games.");
+    }
 
-    loadGames();
-  </script>
+    const gameFolders = folders.filter(item =>
+      item.type === "dir"
+    );
 
-</body>
-</html>
+    const loadedGames = await Promise.all(
+      gameFolders.map(loadGame)
+    );
+
+    games = loadedGames.filter(Boolean);
+
+    renderGames();
+
+    statusElement.textContent = games.length
+      ? `Знайдено ігор: ${games.length}`
+      : "";
+
+  } catch (error) {
+    console.error(error);
+
+    statusElement.textContent = "Не вдалося завантажити каталог.";
+
+    gamesContainer.innerHTML = `
+      <div class="message">
+        <h2>Помилка завантаження</h2>
+        Не вдалося отримати список ігор із GitHub.
+        <br>
+        Перевір підключення до інтернету.
+        <br><br>
+        <button onclick="loadGames()" class="download">
+          Спробувати ще раз
+        </button>
+      </div>
+    `;
+  }
+}
