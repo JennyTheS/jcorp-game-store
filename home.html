@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J-Corp Store — Home</title>
+<link rel="icon" href="assets/icon.png">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#080d1b;--panel:#111a30;--text:#f2f5ff;--muted:#9caac7;--accent:#7185ff}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#080d1bd9,#080d1be8),url("assets/fon.png") center/cover;z-index:-2}
+.glow{position:fixed;width:400px;height:400px;border-radius:50%;filter:blur(120px);opacity:.2;z-index:-1;animation:float 9s infinite alternate}
+.g1{background:#475cff;top:10%;left:-150px}.g2{background:#a044ff;right:-150px;bottom:0}
+@keyframes float{to{transform:translate(80px,50px)}}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 8%;border-bottom:1px solid #ffffff12;background:#080d1b99;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800}
+.logo img{width:42px;height:42px;object-fit:contain}
+nav{display:flex;gap:32px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;transition:.2s}
+nav a:hover,nav a.active{color:white}
+nav a.active:after{content:"";display:block;height:2px;background:var(--accent);margin-top:7px;border-radius:5px}
+.hero{max-width:1150px;margin:auto;padding:115px 25px 100px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:60px}
+.tag{display:inline-block;padding:9px 15px;border:1px solid #7185ff55;border-radius:30px;color:#aebaff;background:#7185ff12;font-size:12px;margin-bottom:25px}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.08;letter-spacing:-3px;margin-bottom:24px}
+h1 span{background:linear-gradient(90deg,#8294ff,#c18aff);background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:1.8;max-width:500px;font-size:16px}
+.buttons{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
+.btn{padding:15px 24px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:14px;transition:.25s}
+.primary{background:linear-gradient(110deg,#617aff,#945bff);color:white;box-shadow:0 8px 30px #657aff35}
+.secondary{border:1px solid #ffffff25;color:white;background:#ffffff08}
+.btn:hover{transform:translateY(-4px);filter:brightness(1.15)}
+.visual{height:370px;position:relative;display:grid;place-items:center}
+.orbit{width:300px;height:300px;border:1px solid #7185ff55;border-radius:50%;position:absolute;animation:spin 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:13px;height:13px;background:#8294ff;border-radius:50%;box-shadow:0 0 25px #8294ff}
+.orbit:before{top:35px;left:35px}.orbit:after{bottom:35px;right:35px;background:#b17aff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.game-card{width:260px;height:300px;border-radius:25px;background:linear-gradient(145deg,#283c75,#171d3b);border:1px solid #ffffff25;box-shadow:0 30px 90px #0008;display:flex;flex-direction:column;justify-content:end;padding:25px;transform:rotate(-5deg);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-15px) rotate(2deg)}}
+.game-card small{color:#b6c1ff}.game-card strong{font-size:25px;margin-top:8px}
+section{padding:75px 8%;text-align:center}
+.section-title{font-size:34px;margin-bottom:15px}
+.section-text{color:var(--muted);line-height:1.7}
+.features{max-width:1100px;margin:45px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:#111a30bb;border:1px solid #ffffff12;border-radius:20px;padding:30px;text-align:left;transition:.3s}
+.feature:hover{transform:translateY(-7px);border-color:#7185ff66}
+.feature .symbol{font-size:28px;margin-bottom:20px}
+.feature h3{margin-bottom:12px}.feature p{color:var(--muted);font-size:14px;line-height:1.7}
+footer{padding:30px 8%;border-top:1px solid #ffffff12;color:var(--muted);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:750px){header{padding:0 5%;height:70px}.logo{font-size:18px}nav{gap:15px}nav a{font-size:12px}.hero{grid-template-columns:1fr;padding-top:75px;text-align:center;gap:25px}.hero p{margin:auto}.buttons{justify-content:center}.visual{height:320px}.features{grid-template-columns:1fr}.section-title{font-size:28px}}
+@media(max-width:420px){nav{gap:10px}.nav a{font-size:11px}.logo img{width:32px;height:32px}}
+</style>
+</head>
+
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+
+<header>
+ <div class="logo"><img src="assets/logo.png" alt="J-Corp"><span>J-Corp Store</span></div>
+ <nav>
+  <a class="active" href="home.html">Home</a>
+  <a href="store.html">Store</a>
+  <a href="info.html">Info</a>
+ </nav>
+</header>
+
+<main>
+ <div class="hero">
+  <div class="reveal">
+   <div class="tag">✦ OFFICIAL J-CORP GAME STORE</div>
+   <h1>Твій наступний<br><span>ігровий світ.</span></h1>
+   <p>Ласкаво просимо до J-Corp Store — місця, де з'являтимуться наші ігри, нові проєкти та цікаві цифрові світи.</p>
+   <div class="buttons">
+    <a class="btn primary" href="store.html">Відкрити магазин →</a>
+    <a class="btn secondary" href="info.html">Про магазин</a>
+   </div>
+  </div>
+  <div class="visual reveal">
+   <div class="orbit"></div>
+   <div class="game-card"><small>J-CORP ORIGINAL</small><strong>YOUR NEXT<br>ADVENTURE</strong></div>
+  </div>
+ </div>
+
+ <section>
+  <h2 class="section-title reveal">Більше, ніж просто магазин</h2>
+  <p class="section-text reveal">Ми створюємо місце для власних ігрових проєктів.</p>
+  <div class="features">
+   <div class="feature reveal"><div class="symbol">🎮</div><h3>Наші ігри</h3><p>Власні ігрові проєкти від J-Corp.</p></div>
+   <div class="feature reveal"><div class="symbol">🚀</div><h3>Нові проєкти</h3><p>Магазин буде поступово поповнюватися.</p></div>
+   <div class="feature reveal"><div class="symbol">💎</div><h3>Єдиний простір</h3><p>Усі наші ігри та проєкти в одному місці.</p></div>
+  </div>
+ </section>
+</main>
+
+<footer><span>© <span id="year"></span> J-Corp. All rights reserved.</span><span>J-Corp Store — Official Website</span></footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
