@@ -8,402 +8,75 @@
 <link rel="icon" href="assets/icon.png">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --bg: #080d1b;
-    --text: #f2f5ff;
-    --muted: #9caac7;
-    --accent: #7185ff;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        linear-gradient(#080d1bd9, #080d1be8),
-        url("assets/fon.png") center/cover;
-    z-index: -2;
-}
-
-.glow {
-    position: fixed;
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: .2;
-    z-index: -1;
-    animation: float 9s infinite alternate;
-    pointer-events: none;
-}
-
-.g1 {
-    background: #475cff;
-    top: 10%;
-    left: -150px;
-}
-
-.g2 {
-    background: #a044ff;
-    right: -150px;
-    bottom: 0;
-}
-
-@keyframes float {
-    to {
-        transform: translate(80px, 50px);
-    }
-}
-
-/* HEADER */
-
-header {
-    height: 82px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 8%;
-    border-bottom: 1px solid #ffffff12;
-    background: #080d1b99;
-    backdrop-filter: blur(18px);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 22px;
-    font-weight: 800;
-}
-
-.logo img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-}
-
-nav {
-    display: flex;
-    gap: 32px;
-}
-
-nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 14px;
-    transition: .2s;
-}
-
-nav a:hover,
-nav a.active {
-    color: white;
-}
-
-nav a.active::after {
-    content: "";
-    display: block;
-    height: 2px;
-    background: var(--accent);
-    margin-top: 7px;
-    border-radius: 5px;
-}
-
-/* STORE */
-
-.store {
-    max-width: 1150px;
-    margin: auto;
-    padding: 85px 25px 110px;
-}
-
-.store-heading {
-    text-align: center;
-    margin-bottom: 55px;
-    animation: appear .8s ease both;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.tag {
-    display: inline-block;
-    padding: 9px 15px;
-    border: 1px solid #7185ff55;
-    border-radius: 30px;
-    color: #aebaff;
-    background: #7185ff12;
-    font-size: 12px;
-    margin-bottom: 22px;
-}
-
-h1 {
-    font-size: clamp(42px, 6vw, 64px);
-    letter-spacing: -2px;
-    margin-bottom: 18px;
-}
-
-h1 span {
-    background: linear-gradient(90deg, #8294ff, #c18aff);
-    background-clip: text;
-    color: transparent;
-}
-
-.store-heading p {
-    color: var(--muted);
-    line-height: 1.7;
-    font-size: 15px;
-}
-
-/* EMPTY CATALOG */
-
-.empty {
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 75px 25px;
-    text-align: center;
-    background: #111a30a8;
-    border: 1px solid #ffffff14;
-    border-radius: 26px;
-    backdrop-filter: blur(15px);
-    animation: appear 1s ease both;
-    transition: .3s;
-}
-
-.empty:hover {
-    border-color: #7185ff55;
-    transform: translateY(-4px);
-}
-
-.empty-icon {
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 28px;
-    display: grid;
-    place-items: center;
-    border-radius: 28px;
-    background: linear-gradient(145deg, #283b75, #181d3b);
-    border: 1px solid #ffffff20;
-    font-size: 45px;
-    box-shadow: 0 15px 50px #536dff25;
-    animation: float-icon 4s ease-in-out infinite;
-}
-
-@keyframes float-icon {
-    50% {
-        transform: translateY(-10px) rotate(4deg);
-    }
-}
-
-.empty h2 {
-    font-size: 27px;
-    margin-bottom: 15px;
-}
-
-.empty p {
-    color: var(--muted);
-    line-height: 1.8;
-    max-width: 460px;
-    margin: auto;
-    font-size: 14px;
-}
-
-.status {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    margin-top: 30px;
-    padding: 10px 16px;
-    background: #7185ff12;
-    border: 1px solid #7185ff35;
-    border-radius: 30px;
-    color: #b9c4ff;
-    font-size: 12px;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    background: #8294ff;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #8294ff;
-    animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-    50% {
-        opacity: .35;
-        box-shadow: 0 0 3px #8294ff;
-    }
-}
-
-/* FOOTER */
-
-footer {
-    padding: 30px 8%;
-    border-top: 1px solid #ffffff12;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    font-size: 13px;
-}
-
-/* MOBILE */
-
-@media (max-width: 750px) {
-    header {
-        padding: 0 5%;
-        height: 70px;
-    }
-
-    .logo {
-        font-size: 18px;
-    }
-
-    nav {
-        gap: 15px;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-
-    .store {
-        padding-top: 65px;
-    }
-
-    .empty {
-        padding: 55px 20px;
-    }
-
-    .empty h2 {
-        font-size: 23px;
-    }
-}
-
-@media (max-width: 420px) {
-    nav {
-        gap: 10px;
-    }
-
-    nav a {
-        font-size: 11px;
-    }
-
-    .logo img {
-        width: 32px;
-        height: 32px;
-    }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#080d1b;--text:#f2f5ff;--muted:#9caac7;--accent:#7185ff}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#080d1bd9,#080d1be8),url("assets/fon.png") center/cover;z-index:-2}
+.glow{position:fixed;width:400px;height:400px;border-radius:50%;filter:blur(120px);opacity:.2;z-index:-1;animation:float 9s infinite alternate;pointer-events:none}
+.g1{background:#475cff;top:10%;left:-150px}.g2{background:#a044ff;right:-150px;bottom:0}
+@keyframes float{to{transform:translate(80px,50px)}}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 8%;border-bottom:1px solid #ffffff12;background:#080d1b99;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800}
+.logo img{width:42px;height:42px;object-fit:contain}
+nav{display:flex;gap:32px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;transition:.2s}
+nav a:hover,nav a.active{color:white}
+nav a.active:after{content:"";display:block;height:2px;background:var(--accent);margin-top:7px;border-radius:5px}
+.store{max-width:1150px;margin:auto;padding:85px 25px 110px}
+.heading{text-align:center;margin-bottom:55px;animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.tag{display:inline-block;padding:9px 15px;border:1px solid #7185ff55;border-radius:30px;color:#aebaff;background:#7185ff12;font-size:12px;margin-bottom:22px}
+h1{font-size:clamp(42px,6vw,64px);letter-spacing:-2px;margin-bottom:18px}
+h1 span{background:linear-gradient(90deg,#8294ff,#c18aff);background-clip:text;color:transparent}
+.heading p{color:var(--muted);line-height:1.7;font-size:15px}
+.empty{max-width:750px;margin:0 auto;padding:75px 25px;text-align:center;background:#111a30a8;border:1px solid #ffffff14;border-radius:26px;backdrop-filter:blur(15px);animation:appear 1s ease both;transition:.3s}
+.empty:hover{border-color:#7185ff55;transform:translateY(-4px)}
+.empty-icon{width:100px;height:100px;margin:0 auto 28px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(145deg,#283b75,#181d3b);border:1px solid #ffffff20;font-size:45px;box-shadow:0 15px 50px #536dff25;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.empty h2{font-size:27px;margin-bottom:15px}
+.empty p{color:var(--muted);line-height:1.8;max-width:460px;margin:auto;font-size:14px}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:30px;padding:10px 16px;background:#7185ff12;border:1px solid #7185ff35;border-radius:30px;color:#b9c4ff;font-size:12px}
+.dot{width:7px;height:7px;background:#8294ff;border-radius:50%;box-shadow:0 0 12px #8294ff;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #8294ff}}
+footer{padding:30px 8%;border-top:1px solid #ffffff12;color:var(--muted);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
+@media(max-width:750px){header{padding:0 5%;height:70px}.logo{font-size:18px}nav{gap:15px}nav a{font-size:12px}.store{padding-top:65px}.empty{padding:55px 20px}.empty h2{font-size:23px}}
+@media(max-width:420px){nav{gap:10px}nav a{font-size:11px}.logo img{width:32px;height:32px}}
 </style>
 </head>
-
 <body>
-
-<div class="glow g1"></div>
-<div class="glow g2"></div>
+<div class="glow g1"></div><div class="glow g2"></div>
 
 <header>
-
-    <div class="logo">
-        <img src="assets/logo.png" alt="J-Corp">
-        <span>J-Corp Store</span>
-    </div>
-
-    <nav>
-        <a href="home.html">Home</a>
-        <a class="active" href="store.html">Store</a>
-        <a href="info.html">Info</a>
-    </nav>
-
+<div class="logo"><img src="assets/logo.png" alt="J-Corp"><span>J-Corp Store</span></div>
+<nav>
+<a href="./home.html">Home</a>
+<a class="active" href="./store.html">Store</a>
+<a href="./info.html">Info</a>
+</nav>
 </header>
 
 <main class="store">
+<div class="heading">
+<div class="tag">✦ J-CORP GAME CATALOG</div>
+<h1>Наш <span>магазин.</span></h1>
+<p>Відкривай нові ігрові світи та знайомся з проєктами J-Corp.</p>
+</div>
 
-    <div class="store-heading">
-
-        <div class="tag">
-            ✦ J-CORP GAME CATALOG
-        </div>
-
-        <h1>
-            Наш <span>магазин.</span>
-        </h1>
-
-        <p>
-            Відкривай нові ігрові світи та знайомся
-            з проєктами J-Corp.
-        </p>
-
-    </div>
-
-    <div class="empty">
-
-        <div class="empty-icon">
-            🎮
-        </div>
-
-        <h2>
-            Каталог поки порожній
-        </h2>
-
-        <p>
-            Перші ігри вже попереду! Ми готуємо
-            нові проєкти, які незабаром з'являться
-            в J-Corp Store.
-        </p>
-
-        <div class="status">
-            <span class="status-dot"></span>
-            Очікуємо на перші ігри
-        </div>
-
-    </div>
-
+<div class="empty">
+<div class="empty-icon">🎮</div>
+<h2>Каталог поки порожній</h2>
+<p>Перші ігри вже попереду! Ми готуємо нові проєкти, які незабаром з'являться в J-Corp Store.</p>
+<div class="status"><span class="dot"></span>Очікуємо на перші ігри</div>
+</div>
 </main>
 
 <footer>
-
-    <span>
-        © <span id="year"></span> J-Corp. All rights reserved.
-    </span>
-
-    <span>
-        J-Corp Store — Official Website
-    </span>
-
+<span>© <span id="year"></span> J-Corp. All rights reserved.</span>
+<span>J-Corp Store — Official Website</span>
 </footer>
 
 <script>
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
-
 </body>
 </html>
