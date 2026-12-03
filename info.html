@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info — J-Corp Store</title>
+  <link rel="icon" href="./assets/icon.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0b1019;
+      --panel: rgba(19, 28, 42, 0.92);
+      --panel-light: rgba(29, 42, 61, 0.85);
+      --text: #f2f5fa;
+      --muted: #aab6c8;
+      --accent: #69a9ff;
+      --border: rgba(255,255,255,0.09);
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(5, 9, 16, 0.82), rgba(5, 9, 16, 0.94)),
+        url("./assets/fon.png") center / cover fixed,
+        var(--bg);
+    }
+
+    header {
+      width: 100%;
+      min-height: 82px;
+      padding: 14px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      background: rgba(8, 13, 22, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 21px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 11px 19px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: white;
+      background: rgba(255,255,255,0.07);
+    }
+
+    nav a.active {
+      color: white;
+      background: rgba(75, 145, 235, 0.2);
+      box-shadow: inset 0 0 0 1px rgba(105,169,255,0.25);
+    }
+
+    main {
+      width: min(1100px, 90%);
+      margin: 55px auto 90px;
+    }
+
+    .intro {
+      padding: 65px 55px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background: var(--panel);
+      box-shadow: 0 20px 65px rgba(0,0,0,0.25);
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.9;
+      max-width: 850px;
+    }
+
+    .section {
+      padding: 38px 42px;
+      margin-top: 22px;
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      background: var(--panel);
+    }
+
+    .section h2 {
+      font-size: 29px;
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section strong {
+      color: #eaf2ff;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 25px;
+    }
+
+    .feature {
+      padding: 24px;
+      border-radius: 15px;
+      background: var(--panel-light);
+      border: 1px solid var(--border);
+    }
+
+    .feature h3 {
+      font-size: 18px;
+      margin-bottom: 11px;
+    }
+
+    .feature p {
+      font-size: 14px;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .ending {
+      text-align: center;
+      padding: 45px 35px;
+      margin-top: 25px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(40,91,155,0.28), rgba(24,37,57,0.92));
+      border: 1px solid rgba(105,169,255,0.2);
+    }
+
+    .ending h2 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .ending p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 15px;
+      color: #78869a;
+      border-top: 1px solid var(--border);
+      background: rgba(8,13,22,0.8);
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        padding: 17px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      nav a {
+        padding: 10px 13px;
+      }
+
+      main {
+        margin-top: 25px;
+      }
+
+      .intro {
+        padding: 35px 25px;
+      }
+
+      .intro p {
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 28px 23px;
+      }
+
+      .section h2 {
+        font-size: 24px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="./assets/logo.png" alt="J-Corp">
+      <span>J-Corp Store</span>
+    </div>
+
+    <nav>
+      <a href="./home.html">Home</a>
+      <a href="./store.html">Store</a>
+      <a class="active" href="./info.html">Info</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <div class="eyebrow">J-Corp · Official Store</div>
+      <h1>Більше, ніж просто магазин ігор.</h1>
+      <p>
+        J-Corp Store — це ігровий майданчик, створений для зручного
+        пошуку, перегляду та завантаження ігор і проєктів від J-Corp.
+        Ми прагнемо зібрати різноманітні ігрові роботи в одному місці,
+        щоб користувачі могли легко знайти щось цікаве для себе.
+        Це простір, який буде поступово розвиватися разом із нашими
+        проєктами та новими ідеями.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Про J-Corp Store</h2>
+
+      <p>
+        Ідея J-Corp Store полягає у створенні власного місця для
+        поширення ігор. Замість того щоб шукати окремі сторінки,
+        файли та описи в різних місцях, користувач зможе відвідати
+        один сайт і переглянути доступні проєкти.
+      </p>
+
+      <p>
+        Кожна гра матиме власну сторінку-картку з назвою, зображенням
+        та описом. Також передбачається можливість завантаження
+        ігрових файлів безпосередньо з магазину.
+      </p>
+
+      <p>
+        Магазин розробляється як окремий проєкт екосистеми J-Corp.
+        Його дизайн і функції створюються з урахуванням простоти,
+        зрозумілості та зручності використання.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Наша мета</h2>
+
+      <p>
+        Наша головна мета — зробити доступ до ігор простішим.
+        Ми хочемо, щоб користувач міг швидко переглянути каталог,
+        прочитати інформацію про гру та зрозуміти, чи цікава вона йому.
+      </p>
+
+      <p>
+        J-Corp Store також стане місцем, де збиратимуться майбутні
+        проєкти. З часом каталог може поповнюватися новими іграми,
+        оновленнями та іншими матеріалами.
+      </p>
+
+      <p>
+        Ми не хочемо обмежувати магазин одним жанром або типом ігор.
+        Головне — цікаві ідеї, власні розробки та проєкти, якими
+        можна поділитися з іншими.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Ігри та проєкти</h2>
+
+      <p>
+        У магазині можуть з'являтися проєкти різних жанрів:
+        пригоди, екшени, пісочниці, експериментальні ігри та інші
+        цікаві розробки.
+      </p>
+
+      <p>
+        Кожен проєкт матиме власне оформлення. Зображення допоможе
+        впізнати гру, назва покаже її ім'я, а опис розповість про
+        основну ідею, особливості та зміст.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Різноманітність</h3>
+          <p>
+            Різні жанри, ідеї та ігрові концепції в одному каталозі.
+          </p>
+        </div>
+
+        <div class="feature">
+          <h3>Оформлення</h3>
+          <p>
+            Для кожної гри передбачені власна назва, обкладинка
+            та опис.
+          </p>
+        </div>
+
+        <div class="feature">
+          <h3>Завантаження</h3>
+          <p>
+            Можливість отримати файли доступних ігор через сторінку
+            магазину.
+          </p>
+        </div>
+
+        <div class="feature">
+          <h3>Розвиток</h3>
+          <p>
+            Каталог буде поповнюватися в міру появи нових проєктів.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Як працює магазин</h2>
+
+      <p>
+        Основна сторінка магазину — це каталог ігор. У ньому
+        користувач зможе переглядати доступні проєкти та шукати
+        потрібні за назвою.
+      </p>
+
+      <p>
+        Вибравши гру, користувач зможе ознайомитися з її описом
+        і зображенням. Якщо для гри доступний архів, його можна
+        буде завантажити.
+      </p>
+
+      <p>
+        Ми прагнемо зробити процес максимально зрозумілим:
+        від відкриття магазину до отримання потрібної гри.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Майбутнє J-Corp Store</h2>
+
+      <p>
+        Зараз магазин є основою для майбутнього каталогу.
+        Попереду ще багато роботи: додавання ігор, покращення
+        інтерфейсу, розширення можливостей пошуку та інші зміни.
+      </p>
+
+      <p>
+        У майбутньому магазин може отримати більше функцій,
+        які зроблять користування ним ще зручнішим. Ми хочемо
+        поступово розвивати проєкт, не перевантажуючи його
+        непотрібними елементами.
+      </p>
+
+      <p>
+        Кожне оновлення буде частиною загального розвитку
+        J-Corp Store.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Про J-Corp</h2>
+
+      <p>
+        <strong>J-Corp</strong> — назва, під якою створюється
+        J-Corp Store та інші пов'язані проєкти. Магазин є одним
+        із напрямів цієї екосистеми.
+      </p>
+
+      <p>
+        Ми прагнемо створювати власні цифрові продукти,
+        експериментувати з ідеями та поступово перетворювати
+        їх на повноцінні проєкти.
+      </p>
+    </section>
+
+    <section class="ending">
+      <h2>J-Corp Store</h2>
+      <p>
+        Один магазин. Різні ігри. Нові можливості.
+        <br>
+        Досліджуй, знаходь та відкривай нові ігрові світи.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 J-Corp. Усі права захищені.
+  </footer>
+
+</body>
+</html>
